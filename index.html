@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIMOWA Power Cabin · Interactive 3D concept</title>
+  <meta name="description" content="Interactive 3D concept of the RIMOWA Power Cabin: a luxury cabin case with a removable 99 Wh power module. Student project, Group 5, IE University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="gl" aria-label="3D model of the RIMOWA Power Cabin concept. Drag to rotate, scroll to zoom, click a part for details."></canvas>
+    <div id="labels" aria-hidden="false"></div>
+    <div id="floattag" hidden></div>
+
+    <div id="brandmark">
+      <span class="word">RIMOWA</span>
+      <span class="sub">Power Cabin · interactive concept</span>
+    </div>
+
+    <div id="caption" hidden>
+      <p class="k" id="cap-k"></p>
+      <h2 id="cap-h"></h2>
+      <p id="cap-p"></p>
+    </div>
+
+    <div id="timer" hidden>
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" class="track"/>
+        <circle cx="32" cy="32" r="28" class="bar" id="timer-bar"/>
+      </svg>
+      <span id="timer-t">0.0 s</span>
+    </div>
+
+    <p id="hint">Drag to rotate · Scroll or pinch to zoom · Click a part</p>
+
+    <div id="nogl" hidden>
+      <h2>3D isn’t available here</h2>
+      <p>This page needs WebGL 2. Try a recent version of Chrome, Edge, Firefox or Safari.</p>
+    </div>
+  </main>
+
+  <aside id="panel">
+    <header>
+      <p class="eyebrow">Group 5 · Marketing Management</p>
+      <h1>RIMOWA Power Cabin</h1>
+      <p class="lede">One battery. Out in five seconds.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="explore" aria-selected="true">Explore</button>
+      <button role="tab" data-tab="how" aria-selected="false">How it works</button>
+      <button role="tab" data-tab="specs" aria-selected="false">Specs</button>
+    </nav>
+
+    <section class="pane" data-pane="explore">
+      <div class="block">
+        <p class="label">Edition</p>
+        <div class="seg" id="editions">
+          <button data-edition="original" class="on">Original<small>Aluminium · €1,490</small></button>
+          <button data-edition="essential">Essential<small>Polycarbonate · €990</small></button>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="label">Colour · <span id="colour-name">Silver</span></p>
+        <div id="swatches"></div>
+      </div>
+
+      <div class="block">
+        <p class="label">View</p>
+        <label class="range">
+          <span>Exploded view</span>
+          <input type="range" id="explode" min="0" max="100" value="0">
+        </label>
+        <div class="row">
+          <button class="chip" id="btn-handle">Extend handle</button>
+          <button class="chip on" id="btn-labels">Labels on</button>
+          <button class="chip" id="btn-rotate">Auto-rotate</button>
+          <button class="chip" id="btn-reset">Reset view</button>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="label">Components</p>
+        <ol id="parts"></ol>
+      </div>
+
+      <div class="card" id="info">
+        <h3 id="info-h">Click any part</h3>
+        <p id="info-p">Click a component on the model or in the list to see what it does.</p>
+      </div>
+    </section>
+
+    <section class="pane" data-pane="how" hidden>
+      <ol id="steps"></ol>
+      <div class="row">
+        <button class="chip" id="btn-prev">← Back</button>
+        <button class="chip primary" id="btn-play">▶ Play all</button>
+        <button class="chip" id="btn-next">Next →</button>
+      </div>
+      <p class="note">The case is designed for the strictest airline rules: the battery is under 100 Wh, comes out in seconds and travels in the cabin, never in the hold.</p>
+    </section>
+
+    <section class="pane" data-pane="specs" hidden>
+      <table class="specs">
+        <tr><th>Battery</th><td>Removable Power Module, 99 Wh (under the 100 Wh airline limit)</td></tr>
+        <tr><th>Charging</th><td>3 × USB-C Power Delivery ports · wireless pad on the lid</td></tr>
+        <tr><th>Safety</th><td>Certified cells: UN 38.3 · IEC 62133 · rating laser-etched on the module</td></tr>
+        <tr><th>Eject</th><td>One press, about 5 seconds</td></tr>
+        <tr><th>Shell</th><td>Original: grooved anodised aluminium · Essential: polycarbonate</td></tr>
+        <tr><th>Size</th><td>Cabin size, approx. 55 × 40 × 23 cm</td></tr>
+        <tr><th>Price</th><td>Essential €990 · Original €1,490</td></tr>
+        <tr><th>Service</th><td>Spare module €250 · module swap €150 at RIMOWA boutiques</td></tr>
+        <tr><th>Next</th><td>Gen 2 (R&amp;D): wheel generator tops up the module while you walk</td></tr>
+      </table>
+      <p class="note">Figures from Group 5’s marketing plan. Concept visualisation, not a real product.</p>
+    </section>
+
+    <footer>
+      Student concept by Group 5, IE University. Not affiliated with or endorsed by RIMOWA.
+    </footer>
+  </aside>
+</div>
+
+<script src="src/math.js"></script>
+<script src="src/geometry.js"></script>
+<script src="src/renderer.js"></script>
+<script src="src/model.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
